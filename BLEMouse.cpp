@@ -39,13 +39,22 @@ static const uint8_t MOUSE_REPORT_DESCRIPTOR[] = {
 
 BLEMouse::BLEMouse(String deviceName, String deviceManufacturer, uint8_t batteryLevel) 
   : deviceName(deviceName), deviceManufacturer(deviceManufacturer), 
-    batteryLevel(batteryLevel), connected(false), _buttons(0) {
+    batteryLevel(batteryLevel), connected(false), _buttons(0), callbacks(nullptr) {
+}
+
+BLEMouse::~BLEMouse() {
+  end();
+  if (callbacks != nullptr) {
+    delete callbacks;
+    callbacks = nullptr;
+  }
 }
 
 void BLEMouse::begin(void) {
   BLEDevice::init(deviceName.c_str());
   BLEServer* pServer = BLEDevice::createServer();
-  pServer->setCallbacks(new MyCallbacks(this));
+  callbacks = new MyCallbacks(this);
+  pServer->setCallbacks(callbacks);
   
   hid = new BLEHIDDevice(pServer);
   inputMouse = hid->inputReport(1); // Report ID 1

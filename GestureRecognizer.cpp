@@ -80,14 +80,16 @@ Gesture GestureRecognizer::detectClickGesture() {
   avgAccelX /= analysisWindow;
   
   // Detect left click (quick forward tap)
-  if (maxAccelX > CLICK_ACCEL_THRESHOLD && maxAccelX > abs(minAccelX)) {
-    float confidence = min(1.0, maxAccelX / (CLICK_ACCEL_THRESHOLD * 2));
+  if (maxAccelX > CLICK_ACCEL_THRESHOLD && maxAccelX > fabs(minAccelX)) {
+    float confidence = (maxAccelX / (CLICK_ACCEL_THRESHOLD * 2));
+    if (confidence > 1.0) confidence = 1.0;
     return Gesture(GESTURE_CLICK_LEFT, confidence);
   }
   
   // Detect right click (quick backward tap)
-  if (abs(minAccelX) > CLICK_ACCEL_THRESHOLD && abs(minAccelX) > maxAccelX) {
-    float confidence = min(1.0, abs(minAccelX) / (CLICK_ACCEL_THRESHOLD * 2));
+  if (fabs(minAccelX) > CLICK_ACCEL_THRESHOLD && fabs(minAccelX) > maxAccelX) {
+    float confidence = (fabs(minAccelX) / (CLICK_ACCEL_THRESHOLD * 2));
+    if (confidence > 1.0) confidence = 1.0;
     return Gesture(GESTURE_CLICK_RIGHT, confidence);
   }
   
@@ -106,7 +108,7 @@ Gesture GestureRecognizer::detectScrollGesture() {
   float tiltY = calculateTiltY(currentAccel);
   
   // Check if tilt exceeds threshold
-  if (abs(tiltY) > SCROLL_TILT_THRESHOLD) {
+  if (fabs(tiltY) > SCROLL_TILT_THRESHOLD) {
     // Verify sustained tilt over multiple samples
     int sustainedCount = 0;
     const int checkSamples = 5;
@@ -123,7 +125,8 @@ Gesture GestureRecognizer::detectScrollGesture() {
     
     // If tilt is sustained, trigger scroll
     if (sustainedCount >= checkSamples - 1) {
-      float confidence = min(1.0, abs(tiltY) / (SCROLL_TILT_THRESHOLD * 2));
+      float confidence = (fabs(tiltY) / (SCROLL_TILT_THRESHOLD * 2));
+      if (confidence > 1.0) confidence = 1.0;
       
       if (tiltY < 0) {
         return Gesture(GESTURE_SCROLL_UP, confidence);

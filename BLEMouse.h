@@ -18,6 +18,7 @@
 class BLEMouse {
 public:
   BLEMouse(String deviceName = "AI Air Mouse", String deviceManufacturer = "AI Mouse", uint8_t batteryLevel = 100);
+  ~BLEMouse(); // Destructor
   void begin(void);
   void end(void);
   bool isConnected(void);
@@ -58,6 +59,8 @@ private:
   private:
     BLEMouse* _mouse;
   };
+  
+  MyCallbacks* callbacks; // Store pointer for cleanup
 };
 
 #endif // BLE_MOUSE_H

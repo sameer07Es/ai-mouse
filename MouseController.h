@@ -18,6 +18,7 @@
 class MouseController {
 public:
   MouseController();
+  ~MouseController(); // Destructor to clean up resources
   
   // Initialize BLE mouse
   bool begin(const char* deviceName = "AI Air Mouse");

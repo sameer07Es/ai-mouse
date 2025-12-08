@@ -10,6 +10,14 @@ MouseController::MouseController()
   : bleMouse(nullptr), initialized(false) {
 }
 
+MouseController::~MouseController() {
+  if (bleMouse != nullptr) {
+    bleMouse->end();
+    delete bleMouse;
+    bleMouse = nullptr;
+  }
+}
+
 bool MouseController::begin(const char* deviceName) {
   // Create BLE mouse instance
   bleMouse = new BLEMouse(String(deviceName), "AI Mouse", 100);

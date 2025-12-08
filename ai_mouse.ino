@@ -130,7 +130,7 @@ int8_t calculateMouseX(float gyroY) {
   const float SENSITIVITY = 0.5;
   const float DEAD_ZONE = 0.5;
   
-  if (abs(gyroY) < DEAD_ZONE) return 0;
+  if (fabs(gyroY) < DEAD_ZONE) return 0;
   
   int8_t movement = (int8_t)(gyroY * SENSITIVITY);
   // Clamp to valid range
@@ -146,7 +146,7 @@ int8_t calculateMouseY(float gyroX) {
   const float SENSITIVITY = 0.5;
   const float DEAD_ZONE = 0.5;
   
-  if (abs(gyroX) < DEAD_ZONE) return 0;
+  if (fabs(gyroX) < DEAD_ZONE) return 0;
   
   int8_t movement = (int8_t)(gyroX * SENSITIVITY);
   // Clamp to valid range
