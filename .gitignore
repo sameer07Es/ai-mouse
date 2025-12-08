@@ -1,0 +1,40 @@
+# Arduino build artifacts
+build/
+*.hex
+*.bin
+*.elf
+*.eep
+*.lss
+*.map
+*.sym
+
+# IDE specific files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+
+# Testing
+test_results/
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+.*.swp
+
+# OS files
+Thumbs.db
+.Spotlight-V100
+.Trashes
