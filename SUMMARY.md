@@ -39,21 +39,20 @@ Gesture detection includes:
 
 ```
 ai-mouse/
-├── ai_mouse.ino              # Main application entry point
-├── MPU6050Manager.h/cpp      # MPU6050 sensor driver
-├── ADXL335Manager.h/cpp      # ADXL335 sensor driver
-├── GestureRecognizer.h/cpp   # AI gesture detection engine
-├── BLEMouse.h/cpp            # BLE HID mouse implementation
-├── MouseController.h/cpp     # High-level mouse control interface
-├── SensorTypes.h             # Common data structures
+├── ai_mouse.ino              # Complete implementation (single file)
 ├── library.json              # PlatformIO library metadata
 ├── README.md                 # User guide and overview
 ├── INSTALL.md                # Detailed installation instructions
 ├── CONFIG.md                 # Configuration and tuning guide
-├── CIRCUIT.md                # Wiring diagrams and hardware info
-└── examples/
-    └── calibration_utility/  # Sensor testing and calibration tool
+└── CIRCUIT.md                # Wiring diagrams and hardware info
 ```
+
+**Why a single file?**
+Arduino projects traditionally use a single `.ino` file or tabs for simplicity. This approach:
+- Makes the code easier to navigate and understand
+- Eliminates the need to manage separate .h and .cpp files
+- Simplifies uploading and sharing the project
+- Is more familiar to Arduino users
 
 ## Technical Details
 

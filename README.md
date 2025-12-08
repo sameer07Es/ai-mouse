@@ -111,27 +111,36 @@ See [CIRCUIT.md](CIRCUIT.md) for detailed wiring diagrams.
 2. **Smooth Movements**: Use gentle, controlled motions for cursor movement
 3. **Click Gestures**: Make sharp, quick tap motions for reliable click detection
 4. **Scroll**: Hold the tilt position for a moment to trigger scroll
+5. **Sensitivity Tuning**: Edit `MOUSE_SENSITIVITY`, `MOUSE_DEAD_ZONE`, and gesture thresholds at the top of `ai_mouse.ino`
 
 ## Configuration
 
-You can adjust sensitivity and gesture thresholds in the configuration files:
+You can adjust sensitivity and gesture thresholds at the top of `ai_mouse.ino`:
 
-- Mouse sensitivity: Edit `SENSITIVITY` and `DEAD_ZONE` in `ai_mouse.ino`
-- Gesture thresholds: Edit parameters in `GestureRecognizer.h`
+```cpp
+// Mouse sensitivity settings
+#define MOUSE_SENSITIVITY 0.5    // Cursor speed (0.1-2.0)
+#define MOUSE_DEAD_ZONE 0.5      // Drift prevention
+
+// Gesture detection thresholds  
+#define CLICK_ACCEL_THRESHOLD 2.0   // g-force for clicks
+#define SCROLL_TILT_THRESHOLD 30.0  // degrees for scroll
+#define GESTURE_COOLDOWN 500        // ms between gestures
+```
 
 See [CONFIG.md](CONFIG.md) for detailed configuration options.
 
 ## Architecture
 
-```
-ai_mouse.ino              # Main application
-├── MPU6050Manager        # MPU6050 sensor interface
-├── ADXL335Manager        # ADXL335 sensor interface
-├── GestureRecognizer     # AI gesture detection
-├── MouseController       # BLE HID mouse interface
-├── BLEMouse              # BLE HID implementation
-└── SensorTypes.h         # Common data structures
-```
+The entire project is contained in a single `ai_mouse.ino` file for simplicity:
+
+- **BLE HID Mouse**: Handles Bluetooth communication
+- **MPU6050**: Manages gyroscope and accelerometer sensor
+- **ADXL335**: Manages analog accelerometer sensor  
+- **GestureRecognizer**: AI-based pattern detection for gestures
+- **Main Loop**: Sensor fusion and mouse control
+
+All code is in one file, making it easy to understand and modify.
 
 ## How It Works
 

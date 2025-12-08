@@ -161,17 +161,13 @@ Hard resetting via RTS pin...
 
 ### Step 2: Test Sensors
 
-Upload the calibration utility for detailed testing:
+Open Serial Monitor (115200 baud) to view:
+- Sensor initialization status
+- Calibration progress  
+- BLE connection status
+- Detected gestures in real-time
 
-1. Open `examples/calibration_utility/calibration_utility.ino`
-2. Upload to ESP32-C3
-3. Open Serial Monitor
-4. Follow on-screen menu to test sensors:
-   - Press '1' to test MPU6050
-   - Press '2' to test ADXL335
-   - Press '3' to test both sensors
-   - Press '4' to test gesture recognition
-   - Press '5' to recalibrate
+You can add temporary debug prints to `ai_mouse.ino` to view sensor values.
 
 ### Step 3: Pair with Computer
 
