@@ -125,8 +125,9 @@ void BLEMouse::scroll(int8_t amount) {
 void BLEMouse::click(uint8_t button) {
   if (!connected) return;
   
+  const int CLICK_DURATION_MS = 50; // Duration to hold button for click
   press(button);
-  delay(50);
+  delay(CLICK_DURATION_MS);
   release(button);
 }
 

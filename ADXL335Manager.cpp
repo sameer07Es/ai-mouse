@@ -53,6 +53,7 @@ SensorData ADXL335Manager::readData() {
 
 void ADXL335Manager::calibrate() {
   const int samples = 100;
+  const float GRAVITY_G = 1.0; // Standard gravity in g-force
   float sumX = 0, sumY = 0, sumZ = 0;
   
   Serial.println("Calibrating ADXL335... Keep sensor still!");
@@ -72,8 +73,8 @@ void ADXL335Manager::calibrate() {
   offsetX = sumX / samples;
   offsetY = sumY / samples;
   // For Z-axis, we need to account for 1g due to gravity
-  // The offset should be at 1g above the zero-g voltage
-  offsetZ = (sumZ / samples) - SCALE_FACTOR;
+  // The offset should be adjusted so that when reading 1g, we get the correct value
+  offsetZ = (sumZ / samples) - (GRAVITY_G * SCALE_FACTOR);
   
   Serial.println("ADXL335 calibration complete!");
 }

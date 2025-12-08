@@ -64,6 +64,7 @@ SensorData MPU6050Manager::readAccel() {
 
 void MPU6050Manager::calibrate() {
   const int samples = 100;
+  const float GRAVITY_G = 1.0; // Standard gravity in g-force
   float sumGyroX = 0, sumGyroY = 0, sumGyroZ = 0;
   float sumAccelX = 0, sumAccelY = 0, sumAccelZ = 0;
   
@@ -95,7 +96,7 @@ void MPU6050Manager::calibrate() {
   
   accelOffsetX = sumAccelX / samples;
   accelOffsetY = sumAccelY / samples;
-  accelOffsetZ = (sumAccelZ / samples) - 1.0; // Subtract 1g for gravity
+  accelOffsetZ = (sumAccelZ / samples) - GRAVITY_G; // Subtract 1g for gravity
   
   Serial.println("MPU6050 calibration complete!");
 }
